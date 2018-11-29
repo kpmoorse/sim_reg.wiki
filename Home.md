@@ -1,22 +1,21 @@
 Welcome to the im_reg wiki!
 
-im_reg is a MATLAB implementation of a "similarity weighted" variant of the popular Iterative Closest Point image registration algorithm. The target application is alignment of "functional" and "anatomical" images of the the same plane of neural fluorescence imaging, taken at different time points. Below is an overview of the structure of the program.
+im_reg is a MATLAB implementation of a "similarity weighted" variant of the popular Iterative Closest Point image registration algorithm. The target application is alignment and correspondence of "functional" and "anatomical" images from the the same plane of neural fluorescence imaging, taken at different time points. Below is an overview of the structure of the program.
 
 ![script flowchart](http://i64.tinypic.com/n3oj29.png)
 
-**REGUI** | SR = regui(num_iters, z, fout, varargin)
+**REGUI** | Primary user-called function; prompt user input to load files and format them for input to SIM_ICP2
 
-The primary function called by a user.
+**SIM_ICP2** | Core function; preprocess input data, implement similarity-weighted ICP, and provide a GUI for manual error-checking
 
-Takes as inputs:
-* num_iters: the maximum number of iterations of ICP to run before quitting (ICP will quit automatically if registration stops improving)
-* z: the z-plane of the input image stack to process
-* fout: the filename which will be used for saving csv-formatted output data
-* varargin: a list of optional arguments to pass to SIM_ICP2
+**EXCTRS** | Extract centroids from input label matrix, to use as the Scene point cloud in SIM_ICP2
 
-The user is prompted with a getfile ui and asked to select:
-* Anatomical label matrix (.tif/.tiff): A preprocessed TIFF stack in which each cell's extent is represented by a different integer value
-* Anatomical image stack (.tif/.tiff): A raw TIFF stack containing high-quality, time-averaged fluorescence data
-* CNMF data (.mat): A MAT file containing a structure with a name matching the format '(?i)cnmf?' and containing output data from the [CNMF package](https://github.com/flatironinstitute/CaImAn-MATLAB)
+**SAVEDAT** | Save data from SIM_ICP2 output structure in CSV format
 
-The desired z-plane is extracted from the TIFF stacks and all input files are formatted (both in-function and via EXCTRS2) for input to the SIM_ICP2 funtion. The SIM_ICP2 function is called, and the results are saved via SAVEDAT.
+**SUBMASK** | Extract a masked subset of the input image around the input centroid
+
+**ZERN2** | Calculates Zernike moments of the input image
+
+**VCORR** | Calculates correlation between input vectors, robust to complex inputs
+
+**MINFO** | Calculates mutual information between input vectors, assuming independence of Re(u) and Im(u) for complex inputs
