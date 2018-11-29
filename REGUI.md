@@ -1,4 +1,4 @@
-**REGUI** | SR = regui(num_iters, z, fout, varargin)
+**SR = regui(num_iters, z, fout, varargin)**
 
 The primary function called by a user.
 
