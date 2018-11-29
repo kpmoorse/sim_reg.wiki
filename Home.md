@@ -19,3 +19,11 @@ im_reg is a MATLAB implementation of a "similarity weighted" variant of the popu
 **VCORR** | Calculates correlation between input vectors, robust to complex inputs
 
 **MINFO** | Calculates mutual information between input vectors, assuming independence of Re(u) and Im(u) for complex inputs
+
+---
+
+[**MYGINPUT**](https://www.mathworks.com/matlabcentral/fileexchange/12770-myginput) | FileExchange function
+
+[**CAIMAN**](https://github.com/flatironinstitute/CaImAn-MATLAB) | Git repository containing CNMF class
+
+[**NoRMCorre**](https://github.com/flatironinstitute/NoRMCorre) | Git repository containing BIGREAD2 function
