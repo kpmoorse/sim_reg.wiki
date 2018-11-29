@@ -14,11 +14,11 @@ im_reg is a MATLAB implementation of a "similarity weighted" variant of the popu
 
 **SUBMASK** | Extract a masked subset of the input image around the input centroid
 
-**ZERN2** | Calculates Zernike moments of the input image
+**ZERN2** | Calculate Zernike moments of the input image
 
-**VCORR** | Calculates correlation between input vectors, robust to complex inputs
+**VCORR** | Calculate correlation between input vectors, robust to complex inputs
 
-**MINFO** | Calculates mutual information between input vectors, assuming independence of Re(u) and Im(u) for complex inputs
+**MINFO** | Calculate mutual information between input vectors, assuming independence of Re(u) and Im(u) for complex inputs
 
 ---
 
