@@ -4,7 +4,7 @@ im_reg is a MATLAB implementation of a "similarity weighted" variant of the popu
 
 ![script flowchart](http://i64.tinypic.com/n3oj29.png)
 
-**REGUI** | Primary user-called function; prompt user input to load files and format them for input to SIM_ICP2
+[**REGUI**](https://github.com/kpmoorse/im_reg/wiki/REGUI) | Primary user-called function; prompt user input to load files and format them for input to SIM_ICP2
 
 **SIM_ICP2** | Core function; preprocess input data, implement similarity-weighted ICP, and provide a GUI for manual error-checking
 
