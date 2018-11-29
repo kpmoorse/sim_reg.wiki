@@ -2,7 +2,7 @@ Welcome to the im_reg wiki!
 
 im_reg is a MATLAB implementation of a "similarity weighted" variant of the popular Iterative Closest Point image registration algorithm. The target application is alignment and correspondence of "functional" and "anatomical" images from the the same plane of neural fluorescence imaging, taken at different time points. Below is an overview of the structure of the program.
 
-![script flowchart](http://i64.tinypic.com/n3oj29.png)
+![script flowchart](http://i68.tinypic.com/2ltpwg3.png)
 
 [**REGUI**](https://github.com/kpmoorse/im_reg/wiki/REGUI) | Primary user-called function; prompt user input to load files and format them for input to SIM_ICP2
 
