@@ -13,6 +13,6 @@ The user is prompted with a getfile ui and asked to select:
 
 * Anatomical label matrix (.tif/.tiff): A preprocessed TIFF stack in which each cell's extent is represented by a different integer value
 * Anatomical image stack (.tif/.tiff): A raw TIFF stack containing high-quality, time-averaged fluorescence data
-* CNMF data (.mat): A MAT file containing a structure with a name matching the format '(?i)cnmf?' and containing output data from the CNMF package
+* CNMF data (.mat): A MAT file containing a structure with a name matching the format '(?i)cnmf?' and containing output data from the CNMF package run on functional video data
 
 The desired z-plane is extracted from the TIFF stacks and all input files are formatted (both in-function and via EXCTRS2) for input to the SIM_ICP2 funtion. The SIM_ICP2 function is called, and the results are saved via SAVEDAT.
