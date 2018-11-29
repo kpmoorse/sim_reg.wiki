@@ -8,9 +8,9 @@ im_reg is a MATLAB implementation of a "similarity weighted" variant of the popu
 
 **SIM_ICP2** | Core function; preprocess input data, implement similarity-weighted ICP, and provide a GUI for manual error-checking
 
-**EXCTRS** | Extract centroids from input label matrix, to use as the Scene point cloud in SIM_ICP2
+**EXCTRS** | Segment input image by pixel value and extract the centroid for each value
 
-**SAVEDAT** | Save data from SIM_ICP2 output structure in CSV format
+**SAVEDAT** | Save selected data from a structure in CSV format
 
 **SUBMASK** | Extract a masked subset of the input image around the input centroid
 
