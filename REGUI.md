@@ -1,6 +1,5 @@
-**SR = regui(num_iters, z, fout, varargin)**
-
-The primary function called by a user.
+**SR = regui(num_iters, z, fout, varargin)**  
+Primary function called by a user.
 
 Take as inputs:
 
