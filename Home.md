@@ -8,4 +8,4 @@ For an overview of the structure of the program, see the [Structure](https://git
 
 For a conceptual overview of the algorithm, see the [Algorithm](https://github.com/kpmoorse/sim_reg/wiki/Algorithm) page
 
-For details regarding a specific function, see that function's page
+For details regarding a specific function, see that function's page; any function without a page is not currently part of the pipeline
