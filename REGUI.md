@@ -8,6 +8,8 @@ Take as inputs:
 * fout: filename which will be used for saving csv-formatted output data
 * varargin: list of optional arguments to pass to SIM_ICP2
 
+---
+
 Select files via getfile UI:
 
 * Anatomical label matrix (.tif/.tiff): preprocessed TIFF stack in which each cell's extent is represented by a different integer value
