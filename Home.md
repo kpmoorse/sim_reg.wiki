@@ -1,6 +1,6 @@
 Welcome to the sim_reg wiki!
 
-sim_reg is a MATLAB implementation of a "similarity-weighted" variant of the popular Iterative Closest Point (ICP) image registration algorithm. In other words, at each iteration, sim_reg checks local similarity between scene and model images, and uses those values as weights for the linear regression step of registering the corresponding point clouds.
+sim_reg is a MATLAB implementation of a "similarity-weighted" variant of the popular Iterative Closest Point (ICP) image registration algorithm. More specifically, sim_reg runs ICP and at each iteration checks local similarity between scene and model images, using those values as weights for the linear regression step of registering the corresponding point clouds.
 
 The target application is alignment and correspondence of "functional" and "anatomical" images from the the same plane of neural fluorescence imaging, taken at different time points.
 
