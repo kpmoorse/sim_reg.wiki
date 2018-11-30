@@ -16,7 +16,7 @@ im_reg is a MATLAB implementation of a "similarity weighted" variant of the popu
 
 [**ZERN2**](https://github.com/kpmoorse/sim_reg/wiki/ZERN2) | Calculate Zernike moments of the input image
 
-[**VCORR**]((https://github.com/kpmoorse/sim_reg/wiki/VCORR) | Calculate correlation between input vectors, robust to complex inputs
+[**VCORR**](https://github.com/kpmoorse/sim_reg/wiki/VCORR) | Calculate correlation between input vectors, robust to complex inputs
 
 [**MINFO**](https://github.com/kpmoorse/sim_reg/wiki/MINFO) | Calculate mutual information between input vectors, assuming independence of Re(u) and Im(u) for complex inputs
 
