@@ -16,7 +16,7 @@ Take as inputs:
 
 ---
 
-Begin by pre-calculating Zernike moments, via ZERN2, up to the specified order for a local region defined by SUBMASK around each point in the model and scene clouds. Since a given order *n* contains *ceil((n+1)/2)* moments, calculation time is roughly proportional to the square of the maximum order.
+Begin by pre-calculating Zernike moments, via ZERN2, up to the specified order for a local region defined by SUBMASK around each point in the model and scene clouds. Since each order ![1] contains ![2] moments, calculation time is roughly proportional to the square of the maximum order.
 
 Run ICP algorithm
 * Approximate point correspondences nearest neighbor search
@@ -30,3 +30,6 @@ Manually check correspondence per model point
 * Display overlaid registered images, as well as SUBMASK regions and moment comparisons for the current point
 * Prompt user to accept, reject, or adjust the correspondence
 * Repeat for all model points
+
+[1]: http://mathurl.com/5cmxoc.png
+[2]: http://mathurl.com/yb3qxjr5.png
