@@ -20,6 +20,6 @@
 
 [**MYGINPUT**](https://www.mathworks.com/matlabcentral/fileexchange/12770-myginput) | FileExchange function
 
-[**CAIMAN**](https://github.com/flatironinstitute/CaImAn-MATLAB) | Git repository containing CNMF class
+[**CaImAn**](https://github.com/flatironinstitute/CaImAn-MATLAB) | Git repository containing CNMF class
 
 [**NoRMCorre**](https://github.com/flatironinstitute/NoRMCorre) | Git repository containing BIGREAD2 function
