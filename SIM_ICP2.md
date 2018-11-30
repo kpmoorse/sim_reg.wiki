@@ -16,11 +16,11 @@ Take as inputs:
 
 ---
 
-Begin by pre-calculating Zernike moments up to the specified order for a local region defined by SUBMASK around each point in the model and scene clouds. Since a given order *n* contains *ceil((n+1)/2)* moments, calculation time is roughly proportional to the square of the maximum order.
+Begin by pre-calculating Zernike moments, via ZERN2, up to the specified order for a local region defined by SUBMASK around each point in the model and scene clouds. Since a given order *n* contains *ceil((n+1)/2)* moments, calculation time is roughly proportional to the square of the maximum order.
 
 Run ICP algorithm
 * Approximate point correspondences nearest neighbor search
-* Calculate similarity for corresponding points via precalculated Zernike moments
+* Calculate similarity for corresponding points via VCORR or MINFO
 * Generate weight matrix from similarity values
 * Trim (ignore) points whose correspondences have high Euclidean distance error in point cloud space
 * Calculate rigid transform
