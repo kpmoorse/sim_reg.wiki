@@ -13,3 +13,20 @@ Take as inputs:
   * Trim [0 <= num <= 1]: proportion of points to utilize in the each ICP iteration (the rest are ignored); default is 0.75
   * Order [0 <= int]: maximum order of Zernike moments to calculate for image similarity; default is 20
   * Simfun [string]: function used for generating a similarity value from two zernike moment vectors; default is 'vcorr'
+
+---
+
+Begin by pre-calculating Zernike moments up to the specified order for a local region defined by SUBMASK around each point in the model and scene clouds. Since a given order *n* contains *ceil((n+1)/2)* moments, calculation time is roughly proportional to the square of the maximum order.
+
+Run ICP algorithm
+* Approximate point correspondences nearest neighbor search
+* Calculate similarity for corresponding points via precalculated Zernike moments
+* Generate weight matrix from similarity values
+* Trim (ignore) points whose correspondences have high Euclidean distance error in point cloud space
+* Calculate rigid transform
+* Repeat above steps for the specified number of iterations
+
+Manually check correspondence per model point
+* Display overlaid registered images, as well as SUBMASK regions and moment comparisons for the current point
+* Prompt user to accept, reject, or adjust the correspondence
+* Repeat for all model points
