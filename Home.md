@@ -8,17 +8,17 @@ im_reg is a MATLAB implementation of a "similarity weighted" variant of the popu
 
 [**SIM_ICP2**](https://github.com/kpmoorse/sim_reg/wiki/SIM_ICP2) | Core function; preprocess input data, implement similarity-weighted ICP, and provide a GUI for manual error-checking
 
-**EXCTRS** | Segment input image by pixel value and extract the centroid for each value
+[**EXCTRS2**](https://github.com/kpmoorse/sim_reg/wiki/EXCTRS2) | Segment input image by pixel value and extract the centroid for each value
 
-**SAVEDAT** | Save selected data from a structure in CSV format
+[**SAVEDAT**](https://github.com/kpmoorse/sim_reg/wiki/SAVEDAT) | Save selected data from a structure in CSV format
 
-**SUBMASK** | Extract a masked subset of the input image around the input centroid
+[**SUBMASK**](https://github.com/kpmoorse/sim_reg/wiki/SUBMASK) | Extract a masked subset of the input image around the input centroid
 
-**ZERN2** | Calculate Zernike moments of the input image
+[**ZERN2**](https://github.com/kpmoorse/sim_reg/wiki/ZERN2) | Calculate Zernike moments of the input image
 
-**VCORR** | Calculate correlation between input vectors, robust to complex inputs
+[**VCORR**]((https://github.com/kpmoorse/sim_reg/wiki/VCORR) | Calculate correlation between input vectors, robust to complex inputs
 
-**MINFO** | Calculate mutual information between input vectors, assuming independence of Re(u) and Im(u) for complex inputs
+[**MINFO**](https://github.com/kpmoorse/sim_reg/wiki/MINFO) | Calculate mutual information between input vectors, assuming independence of Re(u) and Im(u) for complex inputs
 
 ---
 
