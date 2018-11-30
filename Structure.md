@@ -1,4 +1,4 @@
-![script flowchart](http://i66.tinypic.com/r20pz9.png)
+<a href="https://ibb.co/GktCXSg"><img src="https://i.ibb.co/sQ6shYL/im-reg-flowchart-2.png" alt="im-reg-flowchart-2" border="0"></a>
 
 [**REGUI**](https://github.com/kpmoorse/im_reg/wiki/REGUI) | Primary user-called function; prompt user input to load files and format them for input to SIM_ICP2
 
