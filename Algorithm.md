@@ -18,7 +18,7 @@ Model (M) and Scene (S) are represented as Nx3 matrices, where each row represen
 
 ### Motivation for Weighted Least Squares
 
-For neural data, robust methods exist to extract individual neuron footprints via either image segmentation or functional correlation. However, basic registration methods like naive ICP often fail to converge to the desired solution due to their roughly periodic (hex-packed) structure, which regularly causes "off-by-one" errors.
+For neural data, robust methods exist to extract individual neuron footprints via either image segmentation or functional correlation. However, basic registration methods like naive ICP often fail to converge to the desired solution due to the roughly periodic (hex-packed) structure of the data, which regularly causes "off-by-one" errors.
 
 <table>
   <tr>
@@ -51,11 +51,11 @@ Then, for each pair of estimated corresponding points, we generate a "similarity
 
 ### Trimmed Least Squares
 
-Naive ICP implicitly assumes that the Model point cloud corresponds to a subset of the Scene (M&#8838;S), which is often an invalid for real data. To force the validity of the assumption, we provide the algorithm with &#958; &#8712; (0,1), the *a priori* "minimum overlap" between M and S, and only the floor(&#958; N<sub>Model</sub>) correspondences with least Euclidean distance are used for each iteration.
+Naive ICP implicitly assumes that the Model point cloud corresponds to a subset of the Scene (M&#8838;S), which is often untrue for real data. To force the validity of the assumption, we provide the algorithm with &#958; &#8712; (0,1), the *a priori* "minimum overlap" between M and S, and only the *floor(&#958;N<sub>Model</sub>)* correspondences with least Euclidean distance are used for each iteration.
 
 ### Duplicate Culling
 
-It is common that more than one point in the Model is assigned correspondence to the same point in the Scene. In this case, we apply post-processing to remove erroneous points from the final correspondence vector. It is not generally the case that correct and erroneous points are separable by Zernike similarity value--that is, there is no similarity threshold at which we are confident that higher values are correct and lower values are incorrect.
+It is common that more than one point in the Model is assigned correspondence to the same point in the Scene. In this case, we want to apply post-processing to remove erroneous points from the final correspondence vector. Unfortunately, it is not generally the case that correct and erroneous points are separable by Zernike similarity value--that is, there is no similarity threshold at which we are confident that higher values are correct and lower values are incorrect.
 
 <img src="http://i68.tinypic.com/2rfvlae.png" alt="Signal processing correlation" width="400"/>
 
@@ -63,7 +63,7 @@ However, it *is* generally the case that when duplicate correspondences are comp
 
 <img src="http://i63.tinypic.com/fxwdag.png" alt="Signal processing correlation" width="900"/>
 
-### Modified Algorithm (Changes in bold)
+### Algorithm for Similarity-Weighted ICP (Changes in bold)
 
 * Repeat until convergence:
   * Estimate correspondence via nearest neighbor search
