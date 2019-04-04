@@ -15,3 +15,19 @@
 </table> 
 
 Model (M) and Scene (S) are represented as Nx3 matrices, where each row represents a point in R<sup>2</sup>, with unity appended to allow for offsets (translations) in the estimated transform (T). Normally, finding T via linear regression could be done more easily using a built-in function, but the matrix formulation shown above will be important for the extensions which will be proposed below.
+
+### Motivation for Weighted Least Squares
+
+For neural data, robust methods exist to extract individual neuron ROIs via either image segmentation or functional correlation. However, basic registration methods like naive ICP often fail to converge to the desired solution due to their roughly periodic (hex-packed) structure, which regularly causes "off-by-one" errors.
+
+<table>
+  <tr>
+    <th><img src="http://i67.tinypic.com/1g62hu.png" alt="Real Model Image" width="300"/></th>
+    <th><img src="http://i67.tinypic.com/141qtf9.png" alt="Real Scene Image" width="300"/></th>
+    <th><img src="http://i68.tinypic.com/2872gg.png" alt="Overlaid Point Clouds" width="300"/></th>
+  </tr>
+</table> 
+
+By inserting a diagonal weight matrix into the Naive ICP formulation, we gain an extra degree of freedom which can be used to guide the algorithm away from the local minima associated with "off-by-one" errors.
+
+<img src="http://i66.tinypic.com/33jr2g2.png" alt="Weighted Least Squares Formulation" width="300"/>
