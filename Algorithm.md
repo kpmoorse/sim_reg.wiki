@@ -38,7 +38,7 @@ When the original images are reduced to point clouds for registration, all of th
 
 <img src="http://i67.tinypic.com/20faobb.png" alt="Zernike moment demo" width="900"/>
 
-Then, for each pair of estimated corresponding points, we generate a "similarity" value between the two vectors of Zernike moments. There are many principled ways of generating this value, including mutual information, but we use a simple correlation metric from signal processing because it is intuitive and effective.
+Then, for each pair of estimated corresponding points, we generate a "similarity" value between the two vectors of Zernike moments. There are many principled ways of generating this value, including mutual information, but we use a simple correlation metric from signal processing here because it is intuitive and effective.
 
 <table>
   <tr>
@@ -48,3 +48,28 @@ Then, for each pair of estimated corresponding points, we generate a "similarity
     Mutual Information <br> <img src="http://i66.tinypic.com/fkvcw4.png" alt="Mutual Information" width="300"/></th>
   </tr>
 </table> 
+
+### Trimmed Least Squares
+
+Naive ICP implicitly assumes that the Model point cloud corresponds to a subset of the Scene (M&#8838;S), which is often an invalid for real data. To force the validity of the assumption, we provide the algorithm with &#958; &#8712; (0,1), the *a priori* "minimum overlap" between M and S, and only the floor(&#958; N<sub>Model</sub>) correspondences with least Euclidean distance are used for each iteration.
+
+### Duplicate Culling
+
+It is common that more than one point in the Model is assigned correspondence to the same point in the Scene. In this case, we apply post-processing to remove erroneous points from the final correspondence vector. It is not generally the case that correct and erroneous points are separable by Zernike similarity value--that is, there is no similarity threshold at which we are confident that higher values are correct and lower values are incorrect.
+
+<img src="http://i68.tinypic.com/2rfvlae.png" alt="Signal processing correlation" width="400"/>
+
+However, it *is* generally the case that when duplicate correspondences are compared, the one with the highest similarity value is the true correspondence. So, we cull all correspondences for which there exists a better correspondence to the same Scene point.
+
+<img src="http://i63.tinypic.com/fxwdag.png" alt="Signal processing correlation" width="900"/>
+
+### Modified Algorithm (Changes in bold)
+
+* Repeat until convergence:
+  * Estimate correspondence via nearest neighbor search
+  * **Calculate weights via correlation of Zernike moment vectors**
+  * **Generate trimmed point clouds**
+  * Estimate transform between point clouds via **weighted, trimmed** linear regression
+  * Apply transform to model
+* **Remove points with duplicate correspondences**
+* Return **estimated correspondences**
